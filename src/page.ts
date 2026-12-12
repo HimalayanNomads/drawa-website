@@ -94,7 +94,7 @@ if (!reduced && 'IntersectionObserver' in window) {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) }
   }), { rootMargin: '0px 0px -8% 0px' })
   for (const r of document.querySelectorAll('.a-sec .wrap>*, .a-block')) {
-    if (r.getBoundingClientRect().top > innerHeight) { r.classList.add('rv'); io.observe(r) }
+    if (r.getBoundingClientRect().top > innerHeight) { r.classList.add('reveal'); io.observe(r) }
   }
 }
 

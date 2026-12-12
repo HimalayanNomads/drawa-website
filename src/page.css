@@ -201,11 +201,11 @@ main .win-b::after{content:"";position:absolute;inset:0;pointer-events:none;bord
 .a-credit a{color:var(--ink-2);text-decoration:none}
 .a-credit a:hover{color:var(--ink)}
 
-/* one reveal, once, for blocks below the fold; a.ts only adds .rv when motion is allowed */
-.rv{opacity:0;translate:0 8px;transition:opacity .6s var(--ease),translate .6s var(--ease)}
-.rv.in{opacity:1;translate:0 0}
+/* one reveal, once, for blocks below the fold; page.ts only adds .reveal when motion is allowed */
+.reveal{opacity:0;translate:0 8px;transition:opacity .6s var(--ease),translate .6s var(--ease)}
+.reveal.in{opacity:1;translate:0 0}
 @media (prefers-reduced-motion:reduce){
-  .rv{opacity:1;translate:none;transition:none}
+  .reveal{opacity:1;translate:none;transition:none}
   .btn,.copy,.a-play,.a-wall img,.qs summary::after,.bar .nav-install{transition:none}
 }
 
