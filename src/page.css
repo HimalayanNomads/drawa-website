@@ -1,0 +1,445 @@
+/* The landing page: hero board, the scroll story, what only a board can show, a real codebase, the people, fair questions, install. */
+
+/* one background, one type scale, one 8px rhythm */
+:root{
+  /* hairlines mixed against the page, so the frame's tab shoulder (which can't take alpha) matches its body */
+  --hair:color-mix(in oklab,var(--c-text) 11%,var(--canvas));
+  --hair-2:color-mix(in oklab,var(--c-text) 20%,var(--canvas));
+  --frame-shadow:0 1px 1px oklch(0.2 0.02 255 / .04),0 2px 6px -2px oklch(0.2 0.02 255 / .08);
+  --lift:transparent;
+}
+:root[data-theme=dark]{
+  --hair:color-mix(in oklab,var(--c-text) 12%,var(--canvas));
+  --hair-2:color-mix(in oklab,var(--c-text) 22%,var(--canvas));
+  --frame-shadow:0 1px 2px oklch(0 0 0 / .4);
+  /* the inner top highlight: one lighter pixel reads as a lit edge on near-black */
+  --lift:oklch(1 0 0 / .06);
+}
+body{background:var(--canvas);font-size:16.5px;line-height:1.65}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:var(--r-ctl)}
+.bar{background:var(--canvas)}
+.bar.stuck{border-bottom-color:var(--hair)}
+.bar nav{margin-left:8px}
+.bar nav a{font-size:14px}
+.a-sec{padding-block:clamp(56px,6vw,88px)}
+main h2{font-size:clamp(1.75rem,1.3rem + 1.4vw,2.375rem);line-height:1.1;font-weight:640;letter-spacing:-.028em;max-width:24ch}
+main .sub{margin-top:16px;max-width:52ch;font-size:1.0625rem;color:var(--ink-2)}
+.a-label{margin:0 0 16px;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+/* controls: 150ms, a pressed state, and the accent kept for the one primary action */
+.btn{transition:border-color .15s,background-color .15s,color .15s,scale .1s}
+.btn,.btn.ghost{border-color:var(--hair-2)}
+.btn:active,.copy:active,.a-play:active{transform:none;scale:.97}
+.btn.primary{border-color:var(--accent)}
+.copy{height:32px;padding:0 12px;background:var(--hover);color:var(--ink);border:1px solid var(--hair);font-weight:550;
+  transition:background-color .15s,color .15s,scale .1s}
+.copy:hover{background:color-mix(in oklab,var(--c-text) 12%,var(--bg))}
+.copy.done{background:var(--hover);color:var(--add)}
+
+/* inline code and keys: hairline chips, not filled blobs */
+p code,li code{padding:1px 5px;background:var(--code);border:1px solid var(--hair);border-radius:var(--r-tag);font-size:.82em}
+kbd{min-width:22px;height:22px;padding:0 6px;font:500 12px var(--mono);background:var(--bg);border:1px solid var(--hair-2);
+  border-radius:var(--r-ctl);box-shadow:inset 0 -1px 0 var(--hair-2);vertical-align:1px}
+kbd+kbd{margin-left:4px}
+
+/* the install command: the full line stays copyable, the visible end fades instead of cutting off */
+.cmd{background:var(--bg);border-color:var(--hair-2);box-shadow:inset 0 1px 0 var(--lift)}
+.cmd code{font-size:13px;color:var(--ink);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+
+/* hero: short enough to be big, and the product frame starts inside the first screen even at 667px tall */
+.a-hero{padding:clamp(48px,6vw,88px) 0 clamp(56px,6vw,80px)}
+.a-hero-copy{display:flex;flex-direction:column;align-items:center;text-align:center}
+.a-hero h1{font-size:clamp(2.5rem,1rem + 3.8vw,4rem);line-height:1.02;font-weight:650;letter-spacing:-.045em;max-width:none}
+.a-hero .lede{margin-top:20px;max-width:50ch;font-size:clamp(1.0625rem,1rem + .25vw,1.1875rem);line-height:1.55;color:var(--ink-2);text-wrap:balance}
+.a-hero-act{display:flex;justify-content:center;gap:12px;margin-top:28px}
+.a-hero-act .btn{height:48px;padding:0 20px;font-size:15px}
+/* the command is the hero's one action; the URL is long, so the box is capped and scrolls instead of stretching the row */
+/* the nav Install keeps its space while hidden, so nothing on the bar moves when it fades in */
+/* takes no space while hidden, so the right edge of the bar stays flush; it fades in from @starting-style */
+.bar:not(.bar-cta) .nav-install{display:none}
+.bar.bar-cta .nav-install{transition:opacity .2s}
+@starting-style{.bar.bar-cta .nav-install{opacity:0}}
+/* names stay visible text; logos, when present, sit at one 20px height so no brand outweighs another */
+.a-works{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 24px;margin-top:32px;font-size:14px}
+.a-works>span:not(.a-term){font-size:13px;color:var(--muted)}
+.a-works ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;margin:0;padding:0;list-style:none}
+.a-works a{display:inline-flex;align-items:center;gap:8px;height:28px;color:var(--ink-2);font-weight:500;text-decoration:none;transition:color .15s}
+.a-works a:hover{color:var(--ink)}
+.a-works img{display:block;width:auto;height:20px}
+.a-trust{margin:16px 0 0;max-width:72ch;font-size:13px;line-height:1.7;color:var(--muted)}
+.a-trust code{padding:0;background:none;border:0;font-size:.95em;color:var(--ink-2)}
+
+/* media framed as the app's own windows: hairline edge, a lit top pixel in dark, one tight shadow */
+.a-media{margin:clamp(40px,5vw,64px) auto 0}
+.a-quick{padding-top:0}
+.a-quick .a-media{margin-top:0}
+.a-media figcaption{margin-top:16px;max-width:72ch;font-size:14px;line-height:1.6;color:var(--muted)}
+.a-quick .a-media figcaption{margin-inline:auto;text-align:center}
+main .win{--edge:var(--hair)}
+main .win:hover{--edge:var(--hair-2)}
+main .win-h{background:var(--rail);box-shadow:inset 0 1px 0 var(--lift)}
+main .win-h .t{font-weight:550}
+main .win-b{box-shadow:var(--frame-shadow)}
+main .win-b::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 1px 0 var(--lift)}
+.a-media video,.a-pending{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:var(--bg)}
+.a-media video[hidden],.a-pending[hidden]{display:none}
+.a-pending{display:grid;place-items:center;margin:0;color:var(--muted);font-size:14px}
+.a-play{position:absolute;z-index:1;right:12px;bottom:12px;display:grid;place-items:center;width:32px;height:32px;
+  background:var(--bg);border:1px solid var(--hair-2);border-radius:var(--r-ctl);color:var(--ink);transition:background-color .15s,scale .1s}
+.a-play:hover{background:var(--hover)}
+.a-play svg{width:14px;height:14px}
+.a-play[hidden]{display:none}
+
+/* control: framed screenshot and text, alternating sides */
+.a-blocks{display:flex;flex-direction:column;gap:clamp(64px,8vw,112px);margin-top:clamp(40px,5vw,64px);counter-reset:blk}
+.a-block{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,72px);align-items:center}
+.a-block:nth-child(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.a-block:nth-child(even)>.win{order:2}
+.a-block img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:left top}
+.a-block .dk,:root[data-theme=dark] .a-block .lt{display:none}
+:root[data-theme=dark] .a-block .dk{display:block}
+/* a cropped shot fades into the window body instead of ending on a cut line */
+.a-block .win-b::before{content:"";position:absolute;inset:auto 0 0;height:56px;z-index:1;pointer-events:none;background:linear-gradient(transparent,var(--bg))}
+.a-text{counter-increment:blk}
+.a-text::before{content:"0" counter(blk);display:block;margin-bottom:16px;font:500 12px/1 var(--mono);letter-spacing:.08em;color:var(--muted)}
+.a-text h3{font-size:1.375rem;line-height:1.25;font-weight:620;letter-spacing:-.018em}
+.a-text p{margin:12px 0 0;max-width:42ch;color:var(--ink-2)}
+.a-block strong{color:var(--ink);font-weight:600}
+
+/* people: one panel framed like the hero board; tiles sit on a hairline-colored ground so the 1px gaps read as dividers */
+.a-bento{display:flex;flex-direction:column;gap:1px;margin-top:clamp(40px,5vw,56px);border:1px solid var(--hair);border-radius:14px;background:var(--hair);overflow:hidden}
+.a-nums,.a-pair{display:grid;gap:1px}
+.a-nums{grid-template-columns:repeat(4,minmax(0,1fr));margin:0}
+.a-nums[hidden],.a-weeks[hidden],.a-everyone[hidden]{display:none}
+.a-pair{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.a-nums>div,.a-weeks,.a-team,.a-everyone{min-width:0;padding:24px 28px;background:var(--canvas)}
+.a-nums>div{display:flex;flex-direction:column;gap:4px}
+.a-nums dd{margin:0}
+.a-nums .n{order:-1;font-size:40px;line-height:1.1;font-weight:640;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.a-nums .n a{color:var(--ink);text-decoration:none}
+.a-nums .n a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.a-nums .n small{font-size:20px;font-weight:500;letter-spacing:-.01em;color:var(--muted)}
+.a-nums dt{font-size:14px;color:var(--muted)}
+.a-nums .a-sub{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.a-sub a{color:var(--ink-2);text-decoration:none}
+.a-sub a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.a-meter{height:4px;margin-top:6px;border-radius:2px;background:var(--hair-2);overflow:hidden}
+.a-meter span{display:block;height:100%;background:var(--accent-text,var(--accent));transform:scaleX(var(--f));transform-origin:left}
+.a-tile-h,.a-weeks figcaption{margin:0;font-size:15px;line-height:1.4;font-weight:600;letter-spacing:-.005em;color:var(--ink)}
+.a-weeks figcaption span{font-weight:400;color:var(--muted)}
+.a-weeks figcaption span,.a-sub span{white-space:nowrap}
+/* bars are columns of one grid, so the notes and month labels line up from --i alone, without reading layout */
+.a-weeks{display:flex;flex-direction:column;margin:0}
+.a-plot{--g:6px;margin-top:auto;padding-top:64px}
+.a-bars,.a-axis{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--g)}
+.a-bars{position:relative;height:148px;align-items:end;border-bottom:1px solid var(--hair-2)}
+/* a one-commit week still shows as a bar, taller than the empty weeks' baseline ticks */
+.a-bars i{height:max(4px,var(--h) * 1%);border-radius:3px 3px 0 0;background:var(--accent)}
+.a-bars i.zero{height:2px;background:var(--muted)}
+.a-axis{margin-top:8px;font:500 11px/1 var(--mono);letter-spacing:.04em;color:var(--muted)}
+.a-axis span{white-space:nowrap}
+.a-ann{position:absolute;left:calc((100% - (var(--n) - 1) * var(--g)) / var(--n) * (var(--i) + .5) + var(--i) * var(--g));bottom:calc(max(4px,var(--h) * 1%) + 5px);
+  display:flex;align-items:flex-start;pointer-events:none;color:var(--accent-text,var(--accent))}
+.a-ann svg{flex:none;width:30px;height:24px;overflow:visible}
+.a-ann path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.a-ann b{margin:-16px 0 0 4px;font:400 19px/1 Virgil,var(--sans);color:var(--ink-2);white-space:nowrap}
+.a-ann.l{flex-direction:row-reverse;transform:translateX(-100%)}
+.a-ann.l svg{transform:scaleX(-1)}
+.a-ann.l b{margin:-16px 4px 0 0}
+.a-team{display:flex;flex-direction:column;gap:20px}
+.a-maint{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.a-maint[hidden]{display:none}
+.a-maint a{display:flex;align-items:center;gap:12px;padding:12px 20px 12px 12px;background:var(--bg);border:1px solid var(--hair);border-radius:var(--r-box);
+  box-shadow:inset 0 1px 0 var(--lift);text-decoration:none;transition:border-color .15s,background-color .15s}
+.a-maint a:hover{border-color:var(--hair-2)}
+:root[data-theme=dark] .a-maint a{background:var(--rail)}
+.a-maint img{width:40px;height:40px;border-radius:50%;background:var(--hover)}
+.a-maint span{display:flex;flex-direction:column;min-width:0;line-height:1.35}
+.a-maint b{font-size:15px;font-weight:600}
+.a-maint small{font-size:13px;color:var(--muted)}
+/* overlapping faces, each ringed in the page color so the stack reads as one object */
+.a-wall{display:flex;flex-wrap:wrap;align-items:center;margin:0;padding:0 0 0 10px;list-style:none}
+.a-wall li{margin-left:-10px}
+.a-wall .a-wall-none{margin:0;font-size:15px}
+.a-wall a{display:block;border-radius:50%}
+.a-wall img{display:block;width:44px;height:44px;border-radius:50%;background:var(--hover);box-shadow:0 0 0 3px var(--canvas);transition:transform .15s var(--ease)}
+.a-wall a:hover img,.a-wall a:focus-visible img{transform:translateY(-2px)}
+
+/* questions: the heading column stays put while the answers scroll */
+.a-faq-in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
+.a-faq-head{position:sticky;top:96px}
+.qs{border-top:1px solid var(--hair)}
+.qs details{border-bottom:1px solid var(--hair)}
+.qs summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;padding:14px 0;font-size:16px;font-weight:550;cursor:pointer;list-style:none;transition:color .15s}
+.qs summary::-webkit-details-marker{display:none}
+.qs summary::after{content:"+" / "";flex:none;display:grid;place-items:center;width:24px;height:24px;font-size:18px;line-height:1;color:var(--muted);transition:rotate .2s var(--ease),color .15s}
+.qs details[open] summary::after{rotate:45deg;color:var(--ink)}
+.qs summary:hover::after{color:var(--ink)}
+.qs summary:focus-visible{outline-offset:-2px}
+.qs details p{margin:0;padding:0 40px 24px 0;max-width:64ch;color:var(--ink-2)}
+.qs a,.a-then a{color:var(--ink);text-decoration-color:var(--hair-2);text-underline-offset:3px;transition:text-decoration-color .15s}
+.qs a:hover,.a-then a:hover{text-decoration-color:currentColor}
+
+/* install, the closing call */
+.a-final-in{display:flex;flex-direction:column;align-items:center;text-align:center}
+.a-final h2{margin-inline:auto}
+.a-final .sub{margin-inline:auto}
+.a-final .cmd{width:fit-content;max-width:100%;gap:16px;height:48px;margin-top:32px}
+.a-final .cta{justify-content:center}
+.a-then{margin:16px 0 0;font-size:15px;color:var(--ink-2)}
+
+/* footer */
+.a-foot{padding:0 0 48px;font-size:14px}
+.a-foot>.wrap{padding-top:56px;border-top:1px solid var(--hair)}
+.a-foot-cols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr));gap:32px;align-items:start}
+.a-foot nav{display:flex;flex-direction:column;gap:12px}
+.a-foot h2{margin:0 0 4px;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.a-foot nav a{width:fit-content;font-size:14px;color:var(--ink-2);text-decoration:none;transition:color .15s}
+.a-foot nav a:hover{color:var(--ink)}
+.a-credit{margin:0;font-size:13px;color:var(--muted)}
+.a-credit a{color:var(--ink-2);text-decoration:none}
+.a-credit a:hover{color:var(--ink)}
+
+/* one reveal, once, for blocks below the fold; a.ts only adds .rv when motion is allowed */
+.rv{opacity:0;translate:0 8px;transition:opacity .6s var(--ease),translate .6s var(--ease)}
+.rv.in{opacity:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;translate:none;transition:none}
+  .btn,.copy,.a-play,.a-wall img,.qs summary::after,.bar .nav-install{transition:none}
+}
+
+@media (max-width:900px){
+  .a-block,.a-block:nth-child(even),.a-faq-in{grid-template-columns:minmax(0,1fr)}
+  .a-block:nth-child(even)>.win{order:0}
+  .a-faq-head{position:static}
+  .a-foot-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .a-foot-cols .brand{grid-column:1/-1}
+  .a-pair{grid-auto-flow:row}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{width:calc(100% - 40px)}
+  .bar nav{display:none}
+  .bar .btn .lbl{display:none}
+  .a-hero h1{font-size:2.5rem;letter-spacing:-.04em}
+  .a-hero .lede{font-size:1.0625rem}
+  .a-hero-act{width:100%;flex-wrap:wrap}
+    .a-hero-act .btn{flex:1;justify-content:center;padding-inline:12px}
+  .a-trust br{display:none}
+  .a-people .cta{flex-wrap:nowrap}
+  .a-people .cta .btn{flex:1;justify-content:center;height:44px;padding-inline:10px}
+  .a-nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .a-nums>div,.a-weeks,.a-team,.a-everyone{padding:20px}
+  .a-nums .n{font-size:32px}
+  .a-nums .n small{font-size:17px}
+  /* a two-column stat is too narrow for the release line, so the date gets its own line */
+  .a-sub .a-sep{display:none}
+  .a-sub span{display:block}
+  .a-plot{--g:4px}
+  .qs details p{padding-right:0}
+}
+
+/* hand-drawn notes on the product frames, in Excalidraw's Virgil like the app's own drawings; wide screens only */
+@font-face{font-family:Virgil;src:url(/fonts/Virgil-Regular.woff2) format("woff2");font-display:swap}
+main .win{position:relative}
+.a-note{position:absolute;z-index:2;display:flex;align-items:flex-start;gap:2px;pointer-events:none;color:var(--accent-text)}
+.a-note span{font:20px/1.1 Virgil,var(--sans);color:var(--ink-2);white-space:nowrap;transition:opacity .3s .5s}
+.a-note svg{flex:none;width:64px;overflow:visible}
+.a-note path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset .6s var(--ease)}
+.a-note path+path{transition-delay:.45s;transition-duration:.2s}
+.a-note.draw path{stroke-dashoffset:1}
+.a-note.draw span{opacity:0}
+.a-note.draw.on path{stroke-dashoffset:0}
+.a-note.draw.on span{opacity:1}
+/* above the frame's top-right, the arrow dropping into it */
+.a-note-hero{right:0;top:-44px}
+.a-note-hero svg{width:52px}
+/* drawn on the approval shot itself, which is dark in both themes, so a light stroke */
+@media (max-width:900px){.a-note{display:none}}
+/* below this the centered hero note line reaches the label */
+@media (max-width:1279px){.a-note-hero{display:none}}
+@media (prefers-reduced-motion:reduce){.a-note path,.a-note span{transition:none}}
+
+/* "Works with" trials */
+.a-works{flex-direction:column;gap:10px}
+.a-works-line{margin:0;font-size:14px;color:var(--muted)}
+.a-works-line a{color:var(--ink-2);text-decoration:none;font-weight:500}
+.a-works-line a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.a-works-label{margin:0;font-size:13px;color:var(--muted)}
+.a-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;padding:0;list-style:none}
+.a-chips a{display:inline-flex;align-items:center;height:30px;padding:0 12px;border:1px solid var(--hair-2,var(--line-2));border-radius:var(--r-ctl);background:var(--bg);color:var(--ink-2);text-decoration:none;transition:color .15s,border-color .15s}
+.a-chips a:hover{color:var(--ink);border-color:var(--ink-2)}
+.a-chips code{font:500 13px/1 var(--mono);background:none;border:0;padding:0}
+.a-term{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px 0 14px;border:1px solid var(--hair-2,var(--line-2));border-radius:var(--r-ctl);background:var(--bg);font:600 14px/1 var(--mono);color:var(--ink)}
+.a-term .p{color:var(--muted)}
+.a-term .w{display:inline-grid;text-align:left}
+.a-term .w>*{grid-area:1/1;white-space:nowrap}
+.a-term .ghost{visibility:hidden;padding-right:calc(.6em + 1px)}
+.a-term .cur{display:inline-block;width:.6em;height:1.05em;margin-left:1px;vertical-align:-.2em;background:var(--accent);animation:blink 1.06s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.as-typing.t-inline{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px 28px}
+.as-typing.t-row{flex-direction:row;gap:12px}
+.a-fact{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-2);white-space:nowrap}
+.a-fact svg{width:16px;height:16px;fill:none;stroke:var(--accent-text,var(--accent));stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.t-inline .a-term{height:28px;margin-left:2px;padding:0 12px;background:var(--rail);font-size:13px}
+.t-inline .a-term .p{display:none}
+.t-row .a-works-label{font-size:14px}
+.t-row .a-term{height:34px;background:var(--rail);font-size:14px}
+.t-row .a-term .p{color:var(--accent-text,var(--accent))}
+/* the handover card, drawn in HTML with the app's real notice text until a screenshot replaces it */
+.a-mock{display:flex;flex-direction:column;justify-content:center;gap:14px;aspect-ratio:4/3;padding:clamp(20px,3vw,36px);font-size:14px;line-height:1.55;color:var(--ink-2)}
+.a-mock p{margin:0}
+.a-mock .me{align-self:flex-end;max-width:85%;padding:10px 14px;border-radius:var(--r-ctl);background:var(--rail);color:var(--ink)}
+.a-mock .ag b{display:block;margin-bottom:2px;font-size:12px;font-weight:600;color:var(--muted)}
+.a-mock .note{padding:8px 12px;border-left:2px solid var(--accent);background:color-mix(in oklab,var(--accent) 8%,transparent);font-size:13px;color:var(--ink)}
+.a-mock code{font-size:.92em}
+
+/* hero: the headline's hand-drawn underline, then a small board drawn in HTML so it stays sharp and follows the theme */
+.a-scrib{position:relative;white-space:nowrap}
+.a-scrib svg{position:absolute;left:-2%;bottom:-.16em;width:104%;height:.32em;overflow:visible;color:var(--accent)}
+.a-scrib path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:0}
+.a-scrib path+path{stroke-width:2;opacity:.7}
+@media (prefers-reduced-motion:no-preference){
+  .a-scrib path{animation:scrib .7s var(--ease) .5s backwards}
+  .a-scrib path+path{animation-delay:1s;animation-duration:.45s}
+}
+@keyframes scrib{from{stroke-dashoffset:1}}
+
+.a-board{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1.1fr) 44px minmax(0,1.05fr);grid-template-areas:"s1 a1 s2 a3 s4" "s1 a1 lp a3 s4" "s1 a1 s3 a3 s4";align-items:center;gap:20px 10px;max-width:1080px;margin:clamp(40px,5vw,64px) auto 0;padding:clamp(28px,3vw,44px) clamp(20px,2.5vw,32px);list-style:none;border:1px solid var(--hair,var(--line));border-radius:14px;background:var(--canvas);font-size:13px;line-height:1.45}
+.a-board .bs{display:flex;flex-direction:column;gap:12px;min-width:0}
+.a-board .cap{margin:0;font:19px/1.1 Virgil,var(--sans);color:var(--ink)}
+.a-board .cap b{display:inline-grid;place-items:center;width:1.3em;height:1.3em;margin-right:4px;border:1.5px solid var(--accent-text,var(--accent));border-radius:50%;font-weight:400;font-size:.85em;color:var(--accent-text,var(--accent))}
+.a-board .bi{border:1px solid var(--hair-2,var(--line-2));border-radius:var(--r-box);background:var(--bg);box-shadow:var(--shadow-sm);color:var(--ink-2)}
+.a-board .bh{display:flex;align-items:center;gap:7px;height:30px;padding:0 10px;border-bottom:1px solid var(--hair,var(--line));background:var(--rail);border-radius:var(--r-box) var(--r-box) 0 0;font-size:12px;white-space:nowrap;overflow:hidden}
+.a-board .bh b{font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis}
+.a-board .bh i{font-style:normal;color:var(--muted)}
+.a-board .bh span{margin-left:auto;font:11px var(--mono);color:var(--muted)}
+.a-board .bb{padding:12px 14px}
+.a-board .bb p{margin:0}
+.b-diff code{display:block;margin:0 -14px;padding:2px 14px;border:0;border-radius:0;font:11.5px/1.6 var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.b-diff .del{background:var(--del-bg);color:var(--del)}
+.b-diff .add{background:var(--add-bg);color:var(--add)}
+.b-diff .bt{display:flex;justify-content:flex-end;gap:6px;margin-top:10px}
+.b-diff .bt span{padding:3px 10px;border:1px solid var(--hair-2,var(--line-2));border-radius:var(--r-ctl);font-size:12px}
+.b-diff .bt .ok{border-color:transparent;background:var(--accent);color:var(--on-accent)}
+.a-board .s1{grid-area:s1}.a-board .s2{grid-area:s2}.a-board .s3{grid-area:s3}.a-board .s4{grid-area:s4}
+.a-board .a1{grid-area:a1;rotate:-20deg}.a-board .a3{grid-area:a3;rotate:-20deg}
+.a-board .ba{display:block;justify-self:center;color:var(--accent-text,var(--accent))}
+.a-board .ba svg{display:block;width:40px;height:24px;overflow:visible}
+.a-board .ba path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset .35s var(--ease)}
+/* the board builds itself once when seen: each step, then the arrow to the next */
+.a-board.draw .bs{opacity:0;translate:0 8px}
+.a-board.draw.on .bs{opacity:1;translate:0 0;transition:opacity .45s var(--ease),translate .45s var(--ease);transition-delay:calc(var(--d) * .4s)}
+.a-board.draw .ba path,.a-board.draw .b-loop path,.a-board.draw .ring path{stroke-dashoffset:1}
+.a-board.draw.on .ba:nth-child(2) path{transition-delay:.3s}
+.a-board.draw.on .b-loop path{transition-delay:.8s}
+.a-board.draw.on .ba.a3 path{transition-delay:1.2s}
+.a-board.draw.on .ba path,.a-board.draw.on .b-loop path,.a-board.draw.on .ring path{stroke-dashoffset:0}
+.a-board.draw.on .ring path{transition-delay:.7s}
+@media (max-width:900px){
+  .a-board{grid-template-columns:minmax(0,1fr);grid-template-areas:"s1" "a1" "s2" "lp" "s3" "a3" "s4";gap:6px;padding:20px 16px}
+  .a-board .ba{margin:0;rotate:90deg}
+}
+.a-block img.fit{aspect-ratio:auto}
+
+/* the full contributor table, the panel's last row */
+.a-everyone{padding-block:0}
+.a-everyone summary{padding:16px 0;font-size:15px;font-weight:550;cursor:pointer;color:var(--ink)}
+.a-everyone[open]{padding-bottom:20px}
+.a-table{overflow-x:auto}
+.a-table table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.a-table th,.a-table td{padding:8px 12px;border-bottom:1px solid var(--hair,var(--line));text-align:right;white-space:nowrap}
+.a-table th:first-child{text-align:left}
+.a-table thead th{font-size:12px;font-weight:500;color:var(--muted)}
+.a-table tbody th{font-weight:500}
+.a-table tbody th a{display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none}
+.a-table tbody th img{width:20px;height:20px;border-radius:50%}
+.a-note-src{margin:12px 0 0;font-size:12px;color:var(--muted)}
+.a-links{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.a-links a{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px 0 10px;border:1px solid var(--hair-2);border-radius:var(--r-ctl);
+  background:var(--bg);font-size:13.5px;font-weight:500;color:var(--ink-2);text-decoration:none;transition:color .15s,border-color .15s}
+.a-links a:hover{color:var(--ink);border-color:var(--ink-2)}
+.a-links svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* the plan loop: a plan doc, the same plan marked up, its next version, then the approval */
+.b-plan .pl{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;color:var(--ink)}
+.b-plan .pl li{padding:2px 6px;margin-left:-6px;border-radius:4px}
+.b-plan .pl code{font-size:.9em}
+.b-plan .pl .add{background:var(--add-bg)}
+.b-plan .pl .edit{background:color-mix(in oklab,var(--edit,var(--accent)) 16%,transparent)}
+.b-mark .bb{position:relative}
+.b-mark .ring{position:absolute;left:4px;top:4px;width:calc(100% - 8px);height:40px;overflow:visible;color:var(--del)}
+.b-mark .ring path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset .5s var(--ease)}
+.b-mark .cm{margin:10px 0 0;padding:8px 10px;border-left:2px solid var(--accent);background:var(--rail);font-size:12.5px;color:var(--ink)}
+.b-plan .bt,.b-diff .bt{display:flex;justify-content:flex-end;gap:6px;margin-top:10px}
+.b-plan .bt span{padding:3px 10px;border-radius:var(--r-ctl);font-size:12px}
+.b-plan .bt .ok{background:var(--accent);color:var(--on-accent)}
+.a-board .b-loop{grid-area:lp;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--accent-text,var(--accent))}
+.a-board .b-loop svg{width:40px;height:36px;overflow:visible}
+.a-board .b-loop path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset .4s var(--ease)}
+.a-board .b-loop span{font:17px/1 Virgil,var(--sans);color:var(--ink-2)}
+@media (max-width:900px){.a-board .a1,.a-board .a3{rotate:90deg}}
+/* GitHub-style split counter: the count reads as its own segment rather than trailing text */
+.btn.a-star{padding-right:0;overflow:hidden}
+.a-star svg{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round;color:var(--muted);transition:color .15s,fill .15s}
+.a-star:hover svg{color:var(--accent-text,var(--accent));fill:currentColor}
+.a-star .stars:not([hidden]){align-self:stretch;display:inline-flex;align-items:center;margin-left:6px;padding:0 16px;border-left:1px solid var(--line-2);background:var(--rail);font-weight:600;color:var(--ink)}
+.btn.a-star:not(:has(.stars:not([hidden]))){padding-right:18px}
+/* a bare number next to GitHub could be stars, forks or issues */
+.bar .stars:not([hidden]){display:inline-flex;align-items:center;gap:4px}
+.bar .stars::before{content:'';width:13px;height:13px;background:var(--muted);-webkit-mask:var(--star) center/contain no-repeat;mask:var(--star) center/contain no-repeat;--star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.6l1.95 3.95 4.35.63-3.15 3.07.74 4.33L8 11.53l-3.89 2.05.74-4.33L1.7 6.18l4.35-.63z' fill='none' stroke='%23000' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E")}
+/* touch devices can't run the installer, so their win is a star to come back to */
+.a-hero-act .a-later{display:none}
+.a-later svg{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round}
+@media (hover:none) and (pointer:coarse){
+  .a-hero-act .a-later{display:inline-flex}
+  .a-hero-act .a-install{display:none}
+  .a-try .try-l{display:none}
+}
+.a-first{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px;margin:22px 0 0;padding:0;list-style:none;font-size:15px;color:var(--ink-2)}
+.a-first li{display:flex;align-items:center;gap:8px}
+.a-first span{display:inline-grid;place-items:center;width:22px;height:22px;border:1.5px solid var(--accent-text,var(--accent));border-radius:50%;font:13px/1 Virgil,var(--sans);color:var(--accent-text,var(--accent))}
+#install .cmd{text-align:left}
+.a-fact .f-s{display:none}
+.a-term.done .cur{animation:none;opacity:0}
+/* phones: one line with short labels, since a wrapped row reads lopsided */
+@media (max-width:640px){
+  .a-works.t-inline{flex-wrap:nowrap;gap:16px}
+  .a-fact{gap:6px;font-size:13px}
+  .a-fact .f-l{display:none}
+  .a-fact .f-s{display:inline}
+  .t-inline .a-term{margin-left:0}
+}
+/* phones: the whole command fits without scrolling, and the steps share one left edge */
+@media (max-width:640px){
+  #install .cmd{padding-left:12px}
+  #install .cmd .pr{display:none}
+  #install .cmd code{font-size:11.5px;mask-image:none}
+  #install .copy{padding:0 9px;font-size:12px}
+  .a-first{display:grid;justify-content:center;justify-items:start;gap:10px}
+}
+/* the narrowest phones trade the Copy word for an icon so the command still fits; .done swaps it for a tick */
+@media (max-width:380px){
+  #install .cmd{padding-left:10px}
+  #install .cmd code{font-size:11px}
+  #install .copy{width:34px;padding:0;font-size:0;line-height:0;display:flex;align-items:center;justify-content:center}
+  #install .copy::before{content:'';width:15px;height:15px;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='12' height='12' rx='2'/%3E%3Cpath d='M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1'/%3E%3C/svg%3E")}
+  #install .copy.done::before{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")}
+}
+.a-trust,.a-final .sub{text-wrap:balance}
+@media (max-width:640px){.a-final .cmd{width:100%;gap:4px}}
+/* the command fits now, so the overflow fade would only dim its end */
+#install .cmd code{mask-image:none}
+.a-os{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.a-os li{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border:1px solid var(--hair-2,var(--line-2));border-radius:999px;background:var(--bg);font-size:13.5px;font-weight:500;color:var(--ink)}
+.a-os svg{width:15px;height:15px;fill:none;stroke:var(--accent-text,var(--accent));stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.a-os+.sub{margin-top:12px}
+@media (max-width:380px){.a-os .os-w{display:none}}
+.a-try{gap:.3em}
+.a-foot-brand p{max-width:30ch;margin:14px 0 0;font-size:14px;line-height:1.55;color:var(--muted)}
+.a-foot-base{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:48px;padding-top:20px;border-top:1px solid var(--hair)}
+.a-top{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-2);text-decoration:none;transition:color .15s}
+.a-top:hover{color:var(--ink)}
+.a-top svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:900px){.a-foot-cols .a-foot-brand{grid-column:1/-1}}

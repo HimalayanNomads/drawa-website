@@ -58,3 +58,32 @@ try {
 } catch (e) {
   console.warn(`repo.json not written: ${e.message}`)
 }
+
+// project activity for the "Built in the open" numbers and the weekly commits chart, same static-file trick
+try {
+  const [releases, pulls, issues, commits] = await Promise.all([
+    all('releases'), all('pulls?state=all'), all('issues?state=all'), all('commits'),
+  ])
+  const plain = issues.filter(i => !i.pull_request)
+  const day = d => d.slice(0, 10)
+  const start = day(commits.at(-1).commit.author.date)
+  // commits per week (Monday start) from the first commit to now, oldest first
+  const monday = t => { const d = new Date(t); d.setUTCHours(0, 0, 0, 0); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7); return d.getTime() }
+  const WEEK = 7 * 864e5
+  const first = monday(start), weeks = Array(Math.floor((monday(Date.now()) - first) / WEEK) + 1).fill(0)
+  for (const c of commits) weeks[Math.floor((monday(c.commit.author.date) - first) / WEEK)]++
+  const project = {
+    start,
+    releases: releases.length,
+    latest: releases[0] && { tag: releases[0].tag_name, date: day(releases[0].published_at), url: releases[0].html_url },
+    merged: pulls.filter(p => p.merged_at).length,
+    openPrs: pulls.filter(p => p.state === 'open').length,
+    issues: { open: plain.filter(i => i.state === 'open').length, closed: plain.filter(i => i.state === 'closed').length },
+    commits: commits.length,
+    weeks: { from: day(new Date(first).toISOString()), counts: weeks },
+  }
+  await writeFile(new URL('project.json', OUT), JSON.stringify(project) + '\n')
+  console.log(`project.json: ${project.releases} releases, ${project.merged} merged`)
+} catch (e) {
+  console.warn(`project.json not written: ${e.message}`)
+}

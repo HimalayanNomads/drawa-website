@@ -1,0 +1,88 @@
+/* the quick look: a live board drawn in HTML, framed like the recording it replaces. quick.ts drives one looping timeline;
+   every rule here is the final frame, so reduced motion simply never animates. */
+.q-view{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--canvas)}
+@media (max-width:900px){.q-view{aspect-ratio:4/5}}
+.q-fit{position:absolute;left:0;top:0;transform-origin:0 0}
+.q-world{position:relative;width:2400px;height:1500px;transform-origin:0 0;
+  background:radial-gradient(circle,var(--dot) 1.3px,transparent 1.8px) 0 0/28px 28px;font:15px/1.45 var(--sans);color:var(--ink-2)}
+.q-world [style*="--x"]{position:absolute;left:calc(var(--x) * 1px);top:calc(var(--y) * 1px);margin:0}
+.q-world [style*="--w"]{width:calc(var(--w) * 1px)}
+.q-world [style*="--h"]{height:calc(var(--h) * 1px)}
+.q-world p{margin:0}
+
+/* windows in the hero board's box language */
+.q-w{display:flex;flex-direction:column;border:1px solid var(--hair-2,var(--line-2));border-radius:var(--r-box);background:var(--bg);box-shadow:var(--shadow-sm)}
+.q-h{display:flex;flex:none;align-items:center;gap:8px;height:34px;padding:0 12px;border-bottom:1px solid var(--hair,var(--line));background:var(--rail);
+  border-radius:var(--r-box) var(--r-box) 0 0;font-size:13.5px;white-space:nowrap;overflow:hidden}
+.q-h b{font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis}
+.q-h i{font-style:normal;color:var(--muted)}
+.q-h span{margin-left:auto;font:12px var(--mono);color:var(--muted)}
+.q-file pre{margin:0;padding:10px 12px 12px;font:11.5px/1.7 var(--mono);color:var(--muted);white-space:pre;overflow:hidden}
+.q-file .q-h{height:30px;font-size:12px}
+.q-file .q-h b{font:500 12px var(--mono);color:var(--ink-2)}
+
+/* agent cards: the app's busy edge and dot */
+.q-card{border-color:color-mix(in oklab,var(--accent) 55%,var(--hair-2,var(--line-2)))}
+.q-card .q-h{box-shadow:inset 0 2px 0 var(--accent)}
+.q-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.q-body{display:flex;flex-direction:column;gap:12px;padding:14px 16px;color:var(--ink)}
+/* typed lines carry their own background so the cover quick.ts slides off them matches */
+.q-msg,.q-me{position:relative;width:fit-content;overflow:hidden;background:var(--bg)}
+.q-tool{font:13px var(--mono);color:var(--muted)}
+.q-tool span{color:var(--write)}
+.q-me{align-self:flex-end;padding:8px 12px;border:1px solid var(--hair,var(--line));border-radius:var(--r-ctl);background:var(--rail)}
+.q-cv{position:absolute;inset:0;background:inherit;translate:100% 0}
+
+.q-nodes{display:flex;flex-direction:column;align-items:center;gap:40px;padding:26px 0 28px}
+.q-node{display:flex;flex-direction:column;align-items:center;width:210px;padding:9px 12px;border:1px solid var(--hair-2,var(--line-2));border-radius:var(--r-box);
+  background:var(--bg);font:500 15px/1.3 var(--mono);color:var(--ink)}
+.q-node small{font:12px var(--sans);color:var(--muted)}
+
+/* pen and arrows, in the hero's colors: the person's pen is red like its markup ring, the agents' arrows are the accent */
+.q-ink{position:absolute;left:0;top:0;width:2400px;height:1500px;overflow:visible;pointer-events:none}
+.q-ink path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.q-arw{stroke:var(--accent-text,var(--accent));stroke-width:2.2}
+.q-pen{stroke:var(--del);stroke-width:3}
+.q-hand{font:26px/1.1 Virgil,var(--sans);color:var(--del);white-space:nowrap}
+
+.q-code{padding:10px 0}
+.q-code code{display:block;padding:1px 14px;border:0;border-radius:0;background:none;font:13px/1.7 var(--mono);white-space:pre;color:var(--ink-2)}
+.q-code .q-hunk{color:var(--muted)}
+.q-code .q-del{background:var(--del-bg);color:var(--del)}
+.q-code .q-add{background:var(--add-bg);color:var(--add)}
+.q-test{display:flex;justify-content:space-between;gap:12px;padding:9px 14px;border-top:1px solid var(--hair,var(--line));background:var(--rail);font:13px var(--mono);color:var(--ink-2)}
+.q-test b{display:grid;font-weight:600}
+.q-test i{grid-area:1/1;font-style:normal;justify-self:end}
+.q-test [data-q=run]{opacity:0;color:var(--muted)}
+.q-ok{color:var(--add)}
+
+/* the review note, in the hero's comment style */
+.q-sticky{padding:10px 12px;border-left:2px solid var(--accent);background:var(--rail);box-shadow:var(--shadow-sm);font-size:15px;color:var(--ink);rotate:-1.5deg}
+.q-sticky small{display:block;margin-bottom:2px;font:12px var(--mono);color:var(--muted)}
+
+/* the story is scrubbed by scroll: a tall track with the board pinned under the bar. quick.ts adds .q-on only when motion is allowed */
+.q-rail{display:none}
+.q-on .q-track{height:220vh}
+.q-on .q-pin{position:sticky;top:61px;display:flex;align-items:center;height:calc(100svh - 61px)}
+.q-on .q-stage{display:grid;grid-template-columns:96px minmax(0,1fr);gap:32px;align-items:center}
+.q-on .q-fig{width:100%;max-width:calc((100svh - 61px - 130px) * 1.6);margin-inline:auto}
+.q-on .q-rail{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.q-rail button{display:flex;align-items:baseline;gap:8px;min-height:32px;padding:4px 0;background:none;border:0;cursor:pointer;
+  font:500 14px var(--sans);color:var(--muted);transition:color .15s}
+.q-rail b{font:500 11px var(--mono);letter-spacing:.06em;color:var(--muted);transition:color .15s}
+.q-rail button:hover,.q-rail [aria-current]{color:var(--ink)}
+.q-rail [aria-current] b{color:var(--accent-text)}
+.q-skip{margin-top:12px;font-size:13px;color:var(--muted);text-decoration:underline;text-decoration-color:var(--hair-2);text-underline-offset:3px}
+.q-skip:hover{color:var(--ink)}
+@media (max-width:900px){
+  .q-on .q-track{height:200vh}
+  /* the note sits under the diff here, so the last frame holds both at a readable size; beats the inline position */
+  .q-world .q-sticky{--x:990 !important;--y:1330 !important}
+  .q-world .q-rev{--x:1360 !important}
+  .q-on .q-stage{grid-template-columns:minmax(0,1fr);gap:12px}
+  .q-on .q-fig{max-width:calc((100svh - 61px - 190px) * .8)}
+  .q-on .q-rail{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 16px}
+  .q-skip{margin:0}
+}
+/* the font shorthand resets ligatures, so turn them off after every rule that sets it: code should read as typed */
+.q-world pre,.q-world code,.q-tool,.q-node,.q-test{font-variant-ligatures:none}
