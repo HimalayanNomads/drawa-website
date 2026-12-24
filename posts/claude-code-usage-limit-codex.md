@@ -1,9 +1,11 @@
 ---
-title: "Hit the Claude Code usage limit? How to finish the task in Codex"
+title: "Hit your Claude Code usage limit? Finish the task in Codex"
 description: "Claude Code stopped mid-task on a usage limit. How to check your reset time, when switching models helps, and three ways to carry on in Codex."
 slug: claude-code-usage-limit-codex
 date: 2026-12-24
 author: Samir Kattel
+authorUrl: https://github.com/probablysamir
+image: /blog/usage-limit-fallback.jpg
 ---
 
 ```text

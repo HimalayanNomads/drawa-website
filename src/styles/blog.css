@@ -13,6 +13,7 @@
 .post a:hover{color:var(--accent-text);text-decoration-color:currentColor}
 .post pre{padding:16px 18px;overflow-x:auto;font-size:14.5px;line-height:1.6;background:var(--code);border:1px solid var(--line);border-radius:var(--r-box)}
 .post pre code{font-size:1em}
+.post pre code.language-text{white-space:pre-wrap}
 .post .scroll{overflow-x:auto}
 .post table{width:100%;border-collapse:collapse;font-size:15.5px}
 .post th,.post td{padding:10px 14px 10px 0;text-align:left;border-bottom:1px solid var(--line)}

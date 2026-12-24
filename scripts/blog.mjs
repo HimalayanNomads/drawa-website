@@ -1,5 +1,6 @@
 // Writes blog/ (the index and one page per posts/*.md) and public/sitemap.xml, before dev and build.
-// A post's front matter: title, description, slug, date (YYYY-MM-DD), author.
+// A post's front matter: title, description, slug, date (YYYY-MM-DD), author, authorUrl, image, and updated
+// (YYYY-MM-DD, optional, only for a real change to the text).
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { marked } from 'marked'
 
@@ -14,7 +15,7 @@ const posts = readdirSync('posts').filter(f => f.endsWith('.md')).map(f => {
     const i = l.indexOf(':')
     return [l.slice(0, i).trim(), l.slice(i + 1).trim().replace(/^"(.*)"$/, '$1')]
   }))
-  for (const k of ['title', 'description', 'slug', 'date', 'author']) if (!post[k]) throw new Error(`posts/${f}: no ${k}`)
+  for (const k of ['title', 'description', 'slug', 'date', 'author', 'authorUrl', 'image']) if (!post[k]) throw new Error(`posts/${f}: no ${k}`)
   return { ...post, body }
 }).sort((a, b) => b.date.localeCompare(a.date))
 
@@ -77,14 +78,14 @@ for (const p of posts) {
   write(`blog/${p.slug}`, html({
     title: p.title, description: p.description, path, type: 'article',
     data: {
-      '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.description, datePublished: p.date,
-      author: { '@type': 'Person', name: p.author }, publisher: { '@type': 'Organization', name: 'Drawa', url: `${site}/` },
-      mainEntityOfPage: `${site}${path}`, image: `${site}/og.png?v=4`,
+      '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.description, datePublished: p.date, dateModified: p.updated ?? p.date,
+      author: { '@type': 'Person', name: p.author, url: p.authorUrl }, publisher: { '@type': 'Organization', name: 'Drawa', url: `${site}/` },
+      mainEntityOfPage: `${site}${path}`, image: `${site}${p.image}`,
     },
     main: `<article class="wrap post">
 <p class="crumb"><a href="/">Drawa</a> <span aria-hidden="true">/</span> <a href="/blog/">Blog</a></p>
 <h1>${esc(p.title)}</h1>
-<p class="by">${esc(p.author)} · <time datetime="${p.date}">${day(p.date)}</time></p>
+<p class="by"><a href="${esc(p.authorUrl)}" rel="author">${esc(p.author)}</a> · <time datetime="${p.date}">${day(p.date)}</time>${p.updated ? ` · Updated <time datetime="${p.updated}">${day(p.updated)}</time>` : ''}</p>
 ${body}</article>`,
   }))
 }
@@ -99,9 +100,9 @@ ${posts.map(p => `<li><a href="/blog/${p.slug}/">${esc(p.title)}</a><p>${esc(p.d
 </div>`,
 }))
 
-const urls = ['/', '/features/', '/blog/', ...posts.map(p => `/blog/${p.slug}/`)]
+const urls = [['/'], ['/features/'], ['/blog/'], ...posts.map(p => [`/blog/${p.slug}/`, p.updated ?? p.date])]
 writeFileSync('public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(u => `  <url><loc>${site}${u}</loc></url>`).join('\n')}
+${urls.map(([u, mod]) => `  <url><loc>${site}${u}</loc>${mod ? `<lastmod>${mod}</lastmod>` : ''}</url>`).join('\n')}
 </urlset>
 `)
