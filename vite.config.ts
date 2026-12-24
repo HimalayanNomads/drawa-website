@@ -11,6 +11,7 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, "index.html"),
         features: resolve(import.meta.dirname, "features/index.html"),
+        notFound: resolve(import.meta.dirname, "404.html"),
         ...Object.fromEntries(
           globSync("blog/**/index.html", { cwd: import.meta.dirname }).map((f) => [f.replace(/\W+/g, "-"), resolve(import.meta.dirname, f)]),
         ),

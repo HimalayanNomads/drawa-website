@@ -100,7 +100,7 @@ ${posts.map(p => `<li><a href="/blog/${p.slug}/">${esc(p.title)}</a><p>${esc(p.d
 </div>`,
 }))
 
-const urls = [['/'], ['/features/'], ['/blog/'], ...posts.map(p => [`/blog/${p.slug}/`, p.updated ?? p.date])]
+const urls = [['/'], ['/features/'], ['/play/'], ['/blog/'], ...posts.map(p => [`/blog/${p.slug}/`, p.updated ?? p.date])]
 writeFileSync('public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, mod]) => `  <url><loc>${site}${u}</loc>${mod ? `<lastmod>${mod}</lastmod>` : ''}</url>`).join('\n')}
