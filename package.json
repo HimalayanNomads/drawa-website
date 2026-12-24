@@ -4,13 +4,15 @@
   "type": "module",
   "scripts": {
     "contributors": "node scripts/contributors.mjs",
-    "predev": "npm run contributors",
+    "predev": "npm run contributors && npm run blog",
     "dev": "vite",
-    "prebuild": "npm run contributors",
+    "prebuild": "npm run contributors && npm run blog",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "blog": "node scripts/blog.mjs"
   },
   "devDependencies": {
+    "marked": "^18.4.4",
     "typescript": "^7.0.2",
     "vite": "^8.3.1"
   },
