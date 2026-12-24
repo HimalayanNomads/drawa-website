@@ -8,9 +8,9 @@
   gtag('js', new Date());
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Features: everything Drawa does</title>
-<meta name="description" content="Every Drawa feature: parallel Claude Code, Codex, OpenCode and Antigravity sessions, live file maps, diff review with find references, plan review, groups, file editing with Vim, Git worktrees and GitHub, on your phone.">
-<meta property="og:title" content="Everything Drawa does">
+<title>Drawa features: run Claude Code and Codex on one canvas</title>
+<meta name="description" content="Run Claude Code, Codex and OpenCode side by side, mark up their plans, review diffs, and work with Git and GitHub, all on one local canvas.">
+<meta property="og:title" content="Drawa features: run Claude Code and Codex on one canvas">
 <meta property="og:description" content="A canvas workspace for Claude Code, OpenCode, Codex and Antigravity. Parallel sessions, live file maps, diffs everywhere. Runs on your machine.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Drawa">
@@ -40,10 +40,9 @@
     <a class="brand" href="/" aria-label="Drawa, home"><span class="logo" aria-hidden="true"></span><b>Drawa</b></a>
     <nav aria-label="Pages">
       <a href="/features/" aria-current="page">Features</a>
-      <a href="/#tour">Tour</a>
-      <a href="/#agents">Agents</a>
-      <a href="/#docs">Docs</a>
+      <a href="/#faq">FAQ</a>
       <a href="/blog/">Blog</a>
+      <a href="https://github.com/HimalayanNomads/drawa#readme">Docs</a>
       <a href="/#install">Install</a>
     </nav>
     <span class="spacer"></span>
@@ -94,7 +93,7 @@
       <header class="cat-h"><span class="cat-n">01</span><h2 id="sessions-t">Sessions and agents</h2><p class="sub">Each session is a card on the canvas and a live agent process behind it. Run as many as your machine holds.</p></header>
       <div class="ft-grid">
         <article class="win ft" data-kind="session"><div class="win-h"><h3 class="t" data-glyph="●">Parallel sessions</h3><span class="m">N</span></div><div class="win-b"><p>Every card is its own agent process. Type any time: messages queue while the agent or its sub-agents work, and show as sending until they're read.</p></div></article>
-        <article class="win ft" data-kind="session"><div class="win-h"><h3 class="t" data-glyph="●">Four agents, one canvas</h3></div><div class="win-b"><p>Claude Code, OpenCode, Codex or Antigravity, picked per card from <b>New session ▾</b>. At launch Drawa lists the agents it finds and warns about untested versions. <a href="/#agents">Compare them</a>.</p></div></article>
+        <article class="win ft" data-kind="session"><div class="win-h"><h3 class="t" data-glyph="●">Four agents, one canvas</h3></div><div class="win-b"><p>Claude Code, OpenCode, Codex or Antigravity, picked per card from <b>New session ▾</b>. At launch Drawa lists the agents it finds and warns about untested versions. <a href="https://github.com/HimalayanNomads/drawa#choosing-an-agent">Compare them</a>.</p></div></article>
         <article class="win ft" data-kind="session"><div class="win-h"><h3 class="t" data-glyph="●">Model, effort and mode</h3></div><div class="win-b"><p>Each card picks its model and permission mode: <b>Ask first</b>, <b>Plan only</b>, <b>Allow edits</b>, <b>Auto</b> or <b>Allow everything</b>. New cards start with the last model and effort you picked.</p><p class="ft-for"><span class="pill">Auto: Claude Code</span></p></div></article>
         <article class="win ft" data-kind="session"><div class="win-h"><h3 class="t" data-glyph="●">Approvals in the card</h3></div><div class="win-b"><p>An edit waiting on you shows its diff inside the card, above Deny, Always allow and Allow. Questions the agent asks get answered there too, by picking or typing.</p><p class="ft-for"><span class="pill">Not Antigravity</span></p></div></article>
         <article class="win ft" data-kind="agent"><div class="win-h"><h3 class="t" data-glyph="◇">Sub-agents in the open</h3></div><div class="win-b"><p>Every sub-agent gets a window that fills in as it works, and you can message it directly. Workflow calls show there too.</p><p class="ft-for"><span class="pill">Claude Code</span><span class="pill">OpenCode</span><span class="pill">Codex: one row</span></p></div></article>
@@ -214,7 +213,7 @@
           <pre class="vim" aria-label="Example: a file window in Vim mode"><span class="ln">41</span> <span class="k">func</span> (s *Server) <span class="f">events</span>(w http.ResponseWriter) {
 <span class="ln">42</span>   lv, ok := live.<span class="f">Get</span>(c.ID)<span class="cur" aria-hidden="true"> </span>
 <span class="vim-bar"><b>NORMAL</b><span>events.go</span><span>:w</span></span></pre></div></article>
-        <article class="win ft" data-kind="file"><div class="win-h"><h3 class="t" data-glyph="✎">Vim motions</h3></div><div class="win-b"><p>Turn on <code>vim</code> in Settings for the editor and scratchpads: <code>:w</code>, <code>:q</code>, <code>gd</code> and <code>gD</code> to where a name is declared, <kbd>Ctrl</kbd><kbd>O</kbd> back. Yanks flash and go to your clipboard. <a href="/#keys">All editor keys</a>.</p></div></article>
+        <article class="win ft" data-kind="file"><div class="win-h"><h3 class="t" data-glyph="✎">Vim motions</h3></div><div class="win-b"><p>Turn on <code>vim</code> in Settings for the editor and scratchpads: <code>:w</code>, <code>:q</code>, <code>gd</code> and <code>gD</code> to where a name is declared, <kbd>Ctrl</kbd><kbd>O</kbd> back. Yanks flash and go to your clipboard. <a href="https://github.com/HimalayanNomads/drawa#keyboard-shortcuts">All editor keys</a>.</p></div></article>
         <article class="win ft" data-kind="file"><div class="win-h"><h3 class="t" data-glyph="⌕">Code symbols</h3></div><div class="win-b"><p>With universal-ctags installed, <kbd>Ctrl</kbd><kbd>K</kbd> finds functions, classes and the like by name, and opens the file at that line, marked.</p><p class="ft-for"><span class="pill">needs universal-ctags</span></p></div></article>
         <article class="win ft wide" data-kind="file"><div class="win-h"><h3 class="t" data-glyph="↗">Definitions and references</h3></div><div class="win-b"><p>Click a name in an agent's edit to go to its definition. In a Git or GitHub diff, click one for every place it's used, each opening at its line in a peek window.</p></div></article>
       </div>
@@ -318,8 +317,8 @@
       <div class="ft-grid">
         <article class="win ft" data-kind="run"><div class="win-h"><h3 class="t" data-glyph="▸">On your phone</h3></div><div class="win-b"><p><code>drawa --net</code> prints a network link with a one-time token and a QR code. Phones start in Hand mode, so a drag pans.</p></div></article>
         <article class="win ft wide" data-kind="note"><div class="win-h"><h3 class="t" data-glyph="◐">Your colors</h3></div><div class="win-b"><p>Light and dark, with Rosé Pine, Catppuccin, Tokyo Night, Gruvbox, Nord, Kanagawa, Everforest, Solarized and GitHub schemes. Try one on this page:</p><div id="schemes" class="schemes" role="radiogroup" aria-label="Color scheme"></div></div></article>
-        <article class="win ft" data-kind="doc"><div class="win-h"><h3 class="t" data-glyph="⚙">Settings that follow you</h3></div><div class="win-b"><p><code>~/.drawa/config.json</code> holds the theme, schemes, interface, code symbols and Vim, for every project and browser. <a href="/#docs">See the settings</a>.</p></div></article>
-        <article class="win ft" data-kind="doc"><div class="win-h"><h3 class="t" data-glyph="⌨">Keyboard first</h3><span class="m">?</span></div><div class="win-b"><p>Single keys for the common moves, following Excalidraw's. <kbd>?</kbd> lists them all with a filter. <a href="/#keys">Every shortcut</a>.</p></div></article>
+        <article class="win ft" data-kind="doc"><div class="win-h"><h3 class="t" data-glyph="⚙">Settings that follow you</h3></div><div class="win-b"><p><code>~/.drawa/config.json</code> holds the theme, schemes, interface, code symbols and Vim, for every project and browser. <a href="https://github.com/HimalayanNomads/drawa#settings-file">See the settings</a>.</p></div></article>
+        <article class="win ft" data-kind="doc"><div class="win-h"><h3 class="t" data-glyph="⌨">Keyboard first</h3><span class="m">?</span></div><div class="win-b"><p>Single keys for the common moves, following Excalidraw's. <kbd>?</kbd> lists them all with a filter. <a href="https://github.com/HimalayanNomads/drawa#keyboard-shortcuts">Every shortcut</a>.</p></div></article>
         <article class="win ft" data-kind="session"><div class="win-h"><h3 class="t" data-glyph="◎">Stays on your machine</h3></div><div class="win-b"><p>Served on <code>127.0.0.1</code>, with <code>Host</code> and <code>Origin</code> checked and file access confined to the folder you opened. It drives your own CLIs, logins, skills and MCP servers.</p></div></article>
         <article class="win ft" data-kind="run"><div class="win-h"><h3 class="t" data-glyph="↓">Updates in place</h3></div><div class="win-b"><p>Drawa tells you when a release is out, downloads and verifies it, and restarts into it when you say so. Or run <code>drawa --update</code>.</p></div></article>
       </div>
@@ -334,7 +333,7 @@
         <code><span class="pr" aria-hidden="true">$</span> curl -fsSL https://raw.githubusercontent.com/HimalayanNomads/drawa/main/install.sh | sh</code>
         <button class="copy" type="button" aria-label="Copy install command">Copy</button>
       </div>
-      <p class="end-links"><a href="/#install">Which agent to install</a> <span aria-hidden="true">·</span> <a href="/#tour">See screenshots</a> <span aria-hidden="true">·</span> <a href="https://github.com/HimalayanNomads/drawa">Source on GitHub</a></p>
+      <p class="end-links"><a href="/#install">Which agent to install</a> <span aria-hidden="true">·</span> <a href="/#features">See it in action</a> <span aria-hidden="true">·</span> <a href="https://github.com/HimalayanNomads/drawa">Source on GitHub</a></p>
     </div>
   </section>
 </main>
