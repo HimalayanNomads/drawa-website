@@ -1,228 +1,177 @@
 ---
 title: "How to run several coding agents at once without losing track"
-description: "I measured 528 messages across 26 agent sessions. Most of the time only one was working. Here's the setup that keeps several moving."
+description: "I ran 13 coding agent sessions in a day and mostly one was working at a time. Four steps to keep several moving, with pictures."
 slug: run-several-coding-agents
-date: 2026-12-26
+date: 2026-12-27
 author: Samir Kattel
 authorUrl: https://github.com/probablysamir
-image: /blog/several-agents.png
+image: /blog/agents-timeline.png
 ---
 
-On Christmas Eve I worked with 13 different coding agent sessions. It felt like running a small team.
+On December 24 I ran 13 coding agent sessions. That sounds like a small team getting a lot done.
 
-Then I went through the session logs on my Mac to see how much of that work really overlapped. At least one agent was busy for about 22 hours. For only 17% of that time were two or more busy at once. Three or more, 2%.
+Then I checked the logs. This is what that day really looked like:
 
-The rest of the time, one agent was working. The other sessions were finished, or waiting for me.
+![Timeline of 13 agent sessions on December 24. Each row is a session. The bars rarely overlap, and yellow marks the short stretches when two or more were working](/blog/agents-timeline.png)
 
-That's what losing track looks like. Nothing crashes. You just have five agents open and get the speed of one. This post covers how to fix that: how to split the work, keep agents out of each other's files, see who needs you, and review what comes back.
+Each row is one session, and dotted means idle. For **79% of the time any agent was busy, only one was.** The rest were finished, or waiting for me.
 
-Here's the short version:
+That's what losing track looks like. You have five agents open and get the speed of one.
 
-| Problem | What to do |
-|---|---|
-| Agents need you at the same moment | Pair one task that needs you with one that doesn't |
-| Agents overwrite each other | One task, one branch, one folder |
-| An agent waits and you don't notice | Use one screen that shows who's waiting |
-| You forget what a session was for | Write the goal down before you start it |
-| Finished work piles up | Review the oldest one before starting anything new |
+Here's how to fix it:
 
-## Where the time goes
+1. **Pick tasks that don't need you at the same time.**
+2. **Give each agent its own folder.**
+3. **Make waiting visible.**
+4. **Review in order, and merge one at a time.**
 
-The logs cover 26 sessions and 528 messages I typed, nearly all of them over four days. Three things stood out.
+## Why it happens
 
-**I'm quick when I'm looking.** Half the time, I replied within a minute of an agent finishing.
+I looked at four days of messages, 528 of them. When I was looking at an agent, I usually replied within a minute. But one reply in six took more than ten.
 
-**I'm terrible when I'm not.** One reply in six took more than 10 minutes. In 45 cases it took over half an hour, and only 19 of those were long breaks of more than four hours, like going to bed.
-
-**I switch constantly.** A third of my messages went to a different session from the one before. Each time, I had to remember what that session was doing.
-
-So a second agent didn't double my output. It gave me a second thing to forget about.
-
-I'm not the only one. In a [Product Hunt thread](https://www.producthunt.com/p/vibecoding/running-3-4-claude-code-codex-sessions-at-once-what-breaks-first-for-you) about running three or four sessions, the person who started it said the first thing to break was "losing track of which terminal is blocked on a permission prompt."
+The agents weren't slow. They had stopped, and I was somewhere else.
 
 ## Step 1: Pick tasks that don't need you at the same time
 
-Most advice says to split work so that agents touch different files. That's right, but it's only half of it. You should also split it by how much attention each task needs.
+Some tasks need you every few minutes. Others can run alone for a while.
 
-| Needs you a lot | Can run alone for a while |
+| Needs you a lot | Can run alone |
 |---|---|
-| Designing a new feature | Adding tests to code that already works |
-| Anything visual | Upgrading a dependency and fixing what breaks |
-| A bug you can't reproduce yet | A bug with a failing test |
-| Changing a database schema | Reading the code and answering a question |
+| Designing a feature | Adding tests |
+| Anything visual | Upgrading a dependency |
+| A bug you can't reproduce | A bug with a failing test |
 
-Run one task from the left with one or two from the right. Two from the left at once means you're doing two hard things badly.
+Run **one from the left with one or two from the right**. Two from the left means doing two hard things badly.
 
-The tasks on the right have something in common: the agent can check its own work. If it can run a test and see it fail, it doesn't need to ask you whether it's done.
-
-### Write the task down before you start
-
-Give each agent a short brief. It takes two minutes, and it also tells you what that session was for when you come back to it an hour later.
+Then give each agent a short brief:
 
 ```text
 Goal: search results load in pages of 20.
-Your files: src/search/ and its tests. Don't edit anything else.
-Done when: npm test passes, including a new test for the last page.
-Ask me before: adding a dependency or changing the API response.
-If you're blocked, stop and say what you need in one line.
+Your files: src/search/ and its tests. Nothing else.
+Done when: npm test passes, with a new test for the last page.
+Ask me before: adding a dependency or changing the API.
 ```
 
-The "Your files" line prevents most conflicts. The "Ask me before" line saves you from the other kind of interruption, where the agent asks about everything because you never said what it could decide.
+It takes two minutes. It also tells you what the session was for when you come back an hour later.
 
 ## Step 2: Give each agent its own folder
 
-If two agents work in the same folder, this will happen sooner or later. Agent A is halfway through `search.js`. Agent B finishes a login fix, stages everything and commits:
+Two agents editing one folder can mix up their work. One commits a login fix, and half of the other's search feature goes with it.
 
-```sh
-git add -A
-git commit -m "Fix login"
-git show --stat --format=%s
-```
+![In one folder, a login fix ships with half of search inside. With a folder each, you get two clean branches](/blog/agents-folders.png)
 
-```text
-Fix login
-
- login.js  | 1 +
- search.js | 1 +
-```
-
-The login fix now contains half of the search feature. Neither agent did anything strange, and nothing warned you.
-
-A git worktree solves this. It's a second folder, on its own branch, that shares the same repository:
+Git worktrees fix this. A worktree is a second folder on its own branch, in the same repository:
 
 ```sh
 git worktree add ../app-search -b search
 git worktree add ../app-login -b login
 ```
 
-Open one agent in each folder. This works with any agent, because each one just sees a normal project.
-
-Claude Code can also do it for you:
+Open one agent in each. This works with any agent. Claude Code can also do it in one step:
 
 ```sh
 claude --worktree search
 ```
 
-That creates the folder under `.claude/worktrees/search` with a branch called `worktree-search`, and starts Claude in it. It starts from your repository's default branch, so work you've only committed to another branch won't be there. Set `worktree.baseRef` to `"head"` if you want it to start from where you are.
+Worktrees don't separate everything, though:
 
-Git also protects you from one easy mistake. If you try to open a branch that another worktree is using, it refuses:
-
-```text
-fatal: 'search' is already used by worktree at '/home/you/app-search'
-```
-
-### What a worktree doesn't separate
-
-A worktree separates files and branches. These still catch people out:
-
-- **Ignored files don't come along.** A new worktree has no `.env` and no `node_modules`. Install again, and copy the env file. For worktrees that Claude Code creates, list the files you want in `.worktreeinclude` and it copies them for you.
-- **Ports are shared.** Two dev servers can't both use port 3000. Give each worktree its own.
-- **The database is shared.** If one agent runs a migration, every agent gets it. Use a separate database for any task that changes the schema.
-- **The stash is shared.** Run `git stash` in one worktree and it appears in `git stash list` in all of them. Ask agents to commit to their branch instead.
-- **Your computer is shared.** Two 3D renders at the same time overheated my Mac. Heavy jobs now run one at a time, on another machine.
+- **`.env` and `node_modules`** aren't copied. Set them up in each folder.
+- **Ports** are shared. Give each dev server its own.
+- **The database** is shared. One agent's migration affects them all.
+- **`git stash`** is shared. Ask agents to commit instead.
 
 ## Step 3: Make waiting visible
 
-This is the step I was missing, and it's the one my numbers point to. You don't need to watch agents work. You need to know when one stops.
+You don't need to watch agents work. You need to know when one stops.
 
-An agent is in one of three states:
+![Three states. Working: leave it alone. Asking: go here first. Finished: review it next](/blog/agents-states.png)
 
-1. **Working.** Leave it alone.
-2. **Waiting for an answer.** Go there first. A ten second reply can start another twenty minutes of work.
-3. **Finished.** It needs a review, though not this second.
+Always answer questions first. Ten seconds from you can start another twenty minutes of work.
 
-Terminal tabs make all three look the same. You have a few ways to fix that:
+In a row of terminal tabs, all three states look the same. Some ways to fix that:
 
-- **Only using Claude Code?** Run `claude agents`. It puts your background sessions on one screen, with groups such as "Needs input", "Working" and "Completed". It's a research preview, so expect it to change.
-- **Mixing agents?** Use a tool that shows them together. That's what we're building, and I'll get to it below. There are others, and Step 3 matters more than which one you choose.
-- **Not ready for a new tool?** Name each tab after its task, not its agent. "search" tells you something. "claude 3" doesn't.
+- **Only using Claude Code?** Run `claude agents` to see its background sessions on one screen, grouped by who needs input. It's still a research preview.
+- **Mixing agents?** Use a tool that shows them together. We're building one, and it's further down.
+- **Staying with tabs?** Name them after the task. "search" tells you more than "claude 3".
 
-Turn on notifications for questions and approvals whichever way you go. I'd think twice about turning them on for everything, because you'll start ignoring them.
-
-### Cut down the questions
-
-Fewer prompts means less waiting. If an agent asks permission for `npm test` every time, allow that command for the project. Keep the prompts for things you can't undo, such as pushing, deleting or running a migration.
+You can also cut down the questions. If an agent keeps asking to run `npm test`, allow it for good. Keep asking for things you can't undo, like pushing or deleting.
 
 ## Step 4: Review in order, and merge one at a time
 
-Agents write code faster than you can read it. Anthropic's own [course on parallel sessions](https://academy.claude.com/courses/ai-native-sdlc-playbook/parallel-sessions-and-subagents) puts it like this: "The practical ceiling is how many streams one person can review properly, so add sessions only while review is keeping up."
-
-One rule helps more than any tool: **when something is finished, review it before you start something new.** Starting a task is fun and reviewing isn't, so finished work piles up. The longer it sits, the more the main branch moves and the less you remember.
+One rule helps more than any tool: **when something is finished, review it before you start something new.**
 
 For each finished branch:
 
-1. Read the brief you wrote, so you're checking against what you asked for.
-2. See what changed since the branch started: `git diff main...search`.
-3. Look at the list of files first. A file that wasn't in the brief is the first thing to ask about.
-4. Run the tests yourself.
-5. Merge it, then bring the other branches up to date before you review them.
+1. Reread the brief.
+2. Run `git diff main...search` and check which files changed. Ask about any that weren't in the brief.
+3. Run the tests.
+4. Merge it.
+5. Update the other branches, then run their tests again.
 
-Don't skip step 5. Two branches can each pass their tests and still break when they're together, for example when one renames a function and the other adds a new call to it. Git won't report a conflict, because they changed different lines. Only running the tests after each merge will catch it.
+Don't skip the last one. Two branches can both pass their tests and still break together:
 
-When a branch is merged, clean up:
+![Branch A renames total and branch B adds a call to total. Git merges both without a conflict, and the app crashes](/blog/agents-merge.png)
+
+Git compares lines of text. It doesn't run your code, so only the tests can catch this.
+
+Then clean up:
 
 ```sh
 git worktree remove ../app-search
 git branch -d search
 ```
 
-Git refuses to remove a worktree that still has changed or untracked files, so this is safe to run. Don't add `--force` until you've looked at what's in there. Ignored files are the exception: a `.env` in that folder goes without a warning.
+Git stops you if there are uncommitted changes. It won't warn you about ignored files like `.env`, so save those first.
 
-## So how many agents should you run?
+## How many agents should you run?
 
-Start with two. The same Anthropic course calls two or three sessions "a sensible starting point", and my logs agree: I had 13 sessions in a day and rarely kept even two busy.
+**Start with two.** Anthropic's [course on parallel sessions](https://academy.claude.com/courses/ai-native-sdlc-playbook/parallel-sessions-and-subagents) says two or three is "a sensible starting point", and to add more "only while review is keeping up."
 
-Before you add another, ask:
+Before you add another, ask yourself:
 
-- Is anything finished and still not reviewed?
-- Has any agent been waiting for more than ten minutes?
-- Can I say what every session is doing without looking?
+- Is anything finished but not reviewed?
+- Has anything been waiting for more than ten minutes?
+- Can I say what each session is doing without looking?
 
-If you don't like one of the answers, another agent will make it worse.
+## How Drawa helps
 
-## How we do this in Drawa
+I work on [Drawa](https://drawa.cc), a free, open-source canvas for running coding agents side by side. It's early, and losing track of sessions is a big part of why we're building it.
 
-I work on [Drawa](https://drawa.cc), a free, open-source app that runs coding agents side by side on a canvas in your browser. It's still early, and losing track of sessions is a big part of why we're building it.
+![Two agent sessions side by side in Drawa, each connected to the files it read and edited](/blog/several-agents.png)
 
-![Two agent sessions side by side in Drawa, each connected to a window listing the files it read and edited](/blog/several-agents.png)
+- **Every session is a card.** Use Claude Code, Codex, OpenCode or Antigravity, all on one screen.
+- **You see what each one touched.** Its files sit right next to it.
+- **You know who's waiting.** The browser tab shows a count, and you can turn on notifications.
 
-Each session is a card, and it can be Claude Code, Codex, OpenCode or Antigravity. These are the parts that help with the steps above:
-
-- **You can see what each agent touched.** The files it read and edited sit next to its card. If two cards changed the same file, clicking it shows both sets of changes, labeled by session.
-- **Questions come to you.** The tab title counts what's waiting, and you can get a notification when an agent finishes or needs an answer. Approvals show the diff on the card.
-- **The brief stays next to the work.** Put a note beside the card, and group the two so they move together.
-
-There's one thing it doesn't do yet. Every card works in the folder you opened, and Drawa won't create a worktree for you. For tasks that might collide, make the worktrees yourself and open a Drawa in each one, on its own port:
+Drawa doesn't create worktrees for you yet. Every card works in the folder you opened, so for tasks that might collide, open a second Drawa in the other worktree:
 
 ```sh
 DRAWA_PORT=8766 drawa ../app-search
 ```
 
-The Git window lists your worktrees, so you can check each branch from one place. You can [try the canvas in your browser](https://drawa.cc/play/) without installing anything, or see [everything it does](https://drawa.cc/features/).
-
-If your problem is one agent running out of usage in the middle of a task, we wrote about [moving from Claude Code to Codex](/blog/claude-code-usage-limit-codex/) too.
+[Try the canvas in your browser](https://drawa.cc/play/). There's nothing to install.
 
 ## Common questions
 
-### Can two coding agents work in the same folder?
+### Can two agents work in the same folder?
 
-Yes, if only one of them is editing. One agent can write while another reads the code and answers questions. Once both are editing, give each its own worktree.
+Yes, if only one is editing. The other can read the code and answer questions.
 
-### Can Claude Code and Codex work on the same project at the same time?
+### Can Claude Code and Codex work on the same project?
 
-Yes. Make a worktree for each and start one agent in each folder. They work on separate branches, and you merge them like any others.
+Yes. Give each its own worktree, then merge the branches as usual.
 
 ### Do more agents use up my limit faster?
 
-Yes. Sessions on the same account draw from the same allowance, so three busy agents can use it roughly three times as fast as one, depending on the work. It's another reason to make sure they're doing something useful.
+Yes. Sessions on one account share the same allowance. If you run out mid-task, here's [how to carry on in Codex](/blog/claude-code-usage-limit-codex/).
 
 ## How I measured this
 
-I ran a script over the Claude Code session logs on my Mac, reading timestamps and message types. It counted 26 sessions, nearly all from December 23 to 26, 2026.
+I ran a script over the Claude Code logs on my Mac, using timestamps and message types. It covers 26 sessions, nearly all from December 23 to 26, 2026. Across all of them, only one agent was working 83% of the time.
 
-An agent counts as working from the moment I send a message until its last activity before my next one. I left out silent gaps of more than 15 minutes, because some of those were my laptop sleeping. That means a very long build could be undercounted, and helpers that an agent started by itself aren't counted separately.
+An agent counts as working from my message until its last activity before my next one. I left out silent gaps of over 15 minutes, since my laptop was sometimes asleep. In the picture, very short bursts are drawn a little wider so you can see them.
 
-It's one person's week, so don't treat 17% as a law. Your own number may be better. I'd still check it, because mine wasn't what I expected.
+It's one person's week, so your number may be different. It's worth checking.
 
 ---
 
