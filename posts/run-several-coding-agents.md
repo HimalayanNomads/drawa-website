@@ -1,6 +1,6 @@
 ---
 title: "How to run several coding agents at once without losing track"
-description: "I ran 13 coding agent sessions in a day and mostly one was working at a time. Four steps to keep several moving, with pictures."
+description: "Most of the time, only one of my coding agents was really working. Four steps to keep several moving at once, with pictures."
 slug: run-several-coding-agents
 date: 2026-12-27
 author: Samir Kattel
@@ -8,15 +8,13 @@ authorUrl: https://github.com/probablysamir
 image: /blog/agents-timeline.png
 ---
 
-On December 24 I ran 13 coding agent sessions. That sounds like a small team getting a lot done.
+Running coding agents in parallel is mostly a myth. At least it was for me.
 
-Then I checked the logs. This is what that day really looked like:
+![Cartoon in two halves. What I imagined: four robots all typing. What my logs showed: one typing, one asking to run the tests, one saying it's done, and one asleep](/blog/agents-robots.png)
 
-![Timeline of 13 agent sessions on December 24. Each row is a session. The bars rarely overlap, and yellow marks the short stretches when two or more were working](/blog/agents-timeline.png)
+I checked my logs for a full day of work. **79% of the time any agent was busy, it was just one.** The others had finished, or they were waiting for me to answer.
 
-Each row is one session, and dotted means idle. For **79% of the time any agent was busy, only one was.** The rest were finished, or waiting for me.
-
-That's what losing track looks like. You have five agents open and get the speed of one.
+An agent that's waiting for you isn't running in parallel. It's just another open tab.
 
 Here's how to fix it:
 
@@ -27,7 +25,11 @@ Here's how to fix it:
 
 ## Why it happens
 
-I looked at four days of messages, 528 of them. When I was looking at an agent, I usually replied within a minute. But one reply in six took more than ten.
+Here's that day. Each row is one session, and dotted means idle:
+
+![Timeline of one day of agent sessions, one per row. The bars rarely overlap, and yellow marks the short stretches when two or more were working](/blog/agents-timeline.png)
+
+I also looked at four days of messages, 528 of them. When I was looking at an agent, I usually replied within a minute. But one reply in six took more than ten.
 
 The agents weren't slow. They had stopped, and I was somewhere else.
 
@@ -167,12 +169,12 @@ Yes. Sessions on one account share the same allowance. If you run out mid-task, 
 
 ## How I measured this
 
-I ran a script over the Claude Code logs on my Mac, using timestamps and message types. It covers 26 sessions, nearly all from December 23 to 26, 2026. Across all of them, only one agent was working 83% of the time.
+I ran a script over the Claude Code logs on my Mac, using timestamps and message types. It covers 26 sessions, nearly all from the same four days. Across all of them, only one agent was working 83% of the time.
 
-An agent counts as working from my message until its last activity before my next one. I left out silent gaps of over 15 minutes, since my laptop was sometimes asleep. In the picture, very short bursts are drawn a little wider so you can see them.
+An agent counts as working from my message until its last activity before my next one. I left out silent gaps of over 15 minutes, since my laptop was sometimes asleep. In the timeline, very short bursts are drawn a little wider so you can see them.
 
 It's one person's week, so your number may be different. It's worth checking.
 
 ---
 
-*Sources: Claude Code docs on [worktrees](https://code.claude.com/docs/en/worktrees) and [agent view](https://code.claude.com/docs/en/agent-view), the [git worktree manual](https://git-scm.com/docs/git-worktree), and Anthropic's [parallel sessions lesson](https://academy.claude.com/courses/ai-native-sdlc-playbook/parallel-sessions-and-subagents). Checked on December 26, 2026.*
+*Sources: Claude Code docs on [worktrees](https://code.claude.com/docs/en/worktrees) and [agent view](https://code.claude.com/docs/en/agent-view), the [git worktree manual](https://git-scm.com/docs/git-worktree), and Anthropic's [parallel sessions lesson](https://academy.claude.com/courses/ai-native-sdlc-playbook/parallel-sessions-and-subagents).*
