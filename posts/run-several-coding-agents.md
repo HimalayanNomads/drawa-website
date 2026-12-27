@@ -96,7 +96,7 @@ In a row of terminal tabs, all three states look the same. Some ways to fix that
 - **Mixing agents?** Use a tool that shows them together. We're building one, and it's further down.
 - **Staying with tabs?** Name them after the task. "search" tells you more than "claude 3".
 
-You can also cut down the questions. If an agent keeps asking to run `npm test`, allow it for good. Keep asking for things you can't undo, like pushing or deleting.
+You can also cut down the questions. If an agent keeps asking to run `npm test`, allow it for good. Still make it ask before anything you can't undo, like pushing or deleting.
 
 ## Step 4: Review in order, and merge one at a time
 
@@ -173,7 +173,7 @@ I ran a script over the Claude Code logs on my Mac, using timestamps and message
 
 An agent counts as working from my message until its last activity before my next one. I left out silent gaps of over 15 minutes, since my laptop was sometimes asleep. In the timeline, very short bursts are drawn a little wider so you can see them.
 
-It's one person's week, so your number may be different. It's worth checking.
+It's one person's logs, so your number may be different. It's worth checking.
 
 ---
 
